@@ -66,7 +66,7 @@ if [ "$state" != "running" ]; then
     exit 1
 fi
 
-echo "apply aws chaos to stop the ec2 instance, and the state shoud be stopped"
+echo "apply aws chaos to stop the ec2 instance, and the state should be stopped"
 
 cp aws_chaos_template.yaml aws_chaos.yaml
 sed -i "s/instance-id-placeholder/$INSTANCE_ID/g" aws_chaos.yaml

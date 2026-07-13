@@ -128,7 +128,7 @@ var _ = Describe("Event", func() {
 			Expect(events[0]).Should(Equal(event0))
 		})
 
-		It("event0 shoud not be found", func() {
+		It("event0 should not be found", func() {
 			rows := genRows()
 			addRow(rows, event0)
 			mock.ExpectQuery(sql).WithArgs(event1.ObjectID).WillReturnRows(sqlmock.NewRows(nil))
