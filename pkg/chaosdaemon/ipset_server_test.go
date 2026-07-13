@@ -75,7 +75,7 @@ exit 1
 			Expect(err).To(BeNil())
 		})
 
-		It("shoud fail on the first command", func() {
+		It("should fail on the first command", func() {
 			// The mockfail.sh will fail
 			err := os.WriteFile("/tmp/mockfail.sh", []byte(`#! /bin/sh
 echo $1
@@ -90,7 +90,7 @@ exit 1
 			Expect(err).ToNot(BeNil())
 		})
 
-		It("shoud fail on the second command", func() {
+		It("should fail on the second command", func() {
 			// The mockfail.sh will fail
 			err := os.WriteFile("/tmp/mockfail.sh", []byte(`#! /bin/sh
 echo $1
@@ -174,7 +174,7 @@ exit 1
 			Expect(err).To(BeNil())
 		})
 
-		It("shoud fail on the first command", func() {
+		It("should fail on the first command", func() {
 			// The mockfail.sh will fail
 			err := os.WriteFile("/tmp/mockfail.sh", []byte(`#! /bin/sh
 echo $1
@@ -189,7 +189,7 @@ exit 1
 			Expect(err).ToNot(BeNil())
 		})
 
-		It("shoud fail on the second command", func() {
+		It("should fail on the second command", func() {
 			// The mockfail.sh will fail
 			err := os.WriteFile("/tmp/mockfail.sh", []byte(`#! /bin/sh
 echo $1

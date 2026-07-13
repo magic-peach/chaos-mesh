@@ -185,7 +185,7 @@ func (it *Service) listWorkflows(c *gin.Context) {
 }
 
 // @Summary Get detailed information about the specified workflow.
-// @Description Get detailed information about the specified workflow. If that object is not existed in kubernetes, it will only return ths persisted data in the database.
+// @Description Get detailed information about the specified workflow. If that object does not exist in kubernetes, it will only return the persisted data in the database.
 // @Tags workflows
 // @Produce json
 // @Param uid path string true "uid"

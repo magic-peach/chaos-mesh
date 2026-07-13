@@ -19,5 +19,5 @@ import "github.com/pkg/errors"
 
 var (
 	ErrAlreadyExist = errors.New("controllers of cluster has already been started")
-	ErrNotExist     = errors.New("controllers of cluster doesn't exist")
+	ErrNotExist     = errors.New("controllers for the cluster do not exist")
 )
