@@ -39,7 +39,7 @@ const (
 	maxUnixSocketPathSize = len(syscall.RawSockaddrUnix{}.Path)
 )
 
-// CrioClient can get information from docker
+// CrioClient can get information from CRI-O
 type CrioClient struct {
 	client        *http.Client
 	runtimeClient v1.RuntimeServiceClient
