@@ -35,10 +35,10 @@ const vdsoEntryName = "[vdso]"
 type FakeImage struct {
 	// symbolName is the name of the symbol to be replaced.
 	symbolName string
-	// content presents .text section which has been "manually relocation", the address of extern variables have been calculated manually
+	// content contains .text section which has been "manually relocated", the addresses of extern variables have been calculated manually
 	content []byte
-	// offset stores the table with variable name, and it's address in content.
-	// the key presents extern variable name, ths value is the address/offset within the content.
+	// offset stores the table with variable name, and its address in content.
+	// the key represents extern variable name, the value is the address/offset within the content.
 	offset map[string]int
 	// OriginFuncCode stores the raw func code like getTimeOfDay & ClockGetTime.
 	OriginFuncCode []byte
@@ -58,7 +58,7 @@ func NewFakeImage(symbolName string, content []byte, offset map[string]int, logg
 // Each item in parameter "variables" needs a corresponding entry in FakeImage.offset.
 func (it *FakeImage) AttachToProcess(pid int, variables map[string]uint64) (err error) {
 	if len(variables) != len(it.offset) {
-		return errors.New("fake image: extern variable number not match")
+		return errors.New("fake image: extern variable number does not match")
 	}
 
 	runtime.LockOSThread()

@@ -148,7 +148,7 @@ type PodHttpChaosPatchBodyAction struct {
 
 // PodHttpChaosReplaceActions defines possible replace-actions of HttpChaos.
 type PodHttpChaosReplaceActions struct {
-	// Path is rule to to replace uri path in http request.
+	// Path is rule to replace uri path in http request.
 	// +optional
 	Path *string `json:"path,omitempty"`
 

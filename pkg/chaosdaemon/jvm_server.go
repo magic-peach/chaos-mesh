@@ -102,16 +102,16 @@ func (s *DaemonServer) InstallJVMRules(ctx context.Context,
 	cmd := processBuilder.Build(ctx)
 	output, err := cmd.CombinedOutput()
 	if err != nil {
-		// this error will occured when install agent more than once, and will ignore this error and continue to submit rule
+		// this error will occur when installing agent more than once, and will ignore this error and continue to submit rule
 		errMsg1 := "Agent JAR loaded but agent failed to initialize"
 
-		// these two errors will occured when java version less or euqal to 1.8, and don't know why
-		// but it can install agent success even with this error, so just ignore it now.
+		// these two errors will occur when java version is less than or equal to 1.8, and don't know why
+		// but it can install the agent successfully even with this error, so just ignore it now.
 		// TODO: Investigate the cause of these two error
 		errMsg2 := "Provider sun.tools.attach.LinuxAttachProvider not found"
 		errMsg3 := "install java.io.IOException: Non-numeric value found"
 
-		// this error is caused by the different attach result codes in different java versions. In fact, the agent has attached success, just ignore it here.
+		// this error is caused by the different attach result codes in different java versions. In fact, the agent has attached successfully, just ignore it here.
 		// refer to https://stackoverflow.com/questions/54340438/virtualmachine-attach-throws-com-sun-tools-attach-agentloadexception-0-when-usi/54454418#54454418
 		errMsg4 := "com.sun.tools.attach.AgentLoadException"
 		if !strings.Contains(string(output), errMsg1) && !strings.Contains(string(output), errMsg2) &&
